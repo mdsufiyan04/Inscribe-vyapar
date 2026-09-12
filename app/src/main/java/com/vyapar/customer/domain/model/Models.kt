@@ -17,7 +17,8 @@ data class Product(
     val categoryId: String,
     val imageUrl: String,
     val shopId: String,
-    val shopName: String
+    val shopName: String,
+    val stockQuantity: Int = 0
 )
 
 data class CartItem(
@@ -38,8 +39,9 @@ enum class OrderStatus(val displayName: String) {
     INCOMING("Order placed"),
     ACCEPTED("Accepted"),
     PREPARING("Preparing"),
-    READY("On the way"),
-    COMPLETED("Delivered")
+    READY("Order is ready"), // TODO: confirm READY vs COMPLETED pickup/delivery copy
+    COMPLETED("Order completed"), // TODO: confirm READY vs COMPLETED pickup/delivery copy
+    CANCELLED("Cancelled")
 }
 
 enum class PaymentMethod(val displayName: String) {
@@ -59,5 +61,6 @@ data class Order(
     val deliveryAddress: String,
     val paymentMethod: PaymentMethod,
     val status: OrderStatus,
+    val cancellationReason: String? = null,
     val timestamp: Long = System.currentTimeMillis()
 )

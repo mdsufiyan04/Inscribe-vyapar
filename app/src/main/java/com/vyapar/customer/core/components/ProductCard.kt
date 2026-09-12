@@ -167,9 +167,23 @@ fun ProductCard(
                     if (hasQuantity) {
                         QuantitySelector(
                             quantity = cartQuantity,
-                            onIncrement = onIncrement,
+                            onIncrement = { if (cartQuantity < product.stockQuantity) onIncrement() },
                             onDecrement = onDecrement
                         )
+                    } else if (product.stockQuantity <= 0) {
+                        Box(
+                            modifier = Modifier
+                                .background(Color(0xFFEEEEEE), RoundedCornerShape(6.dp))
+                                .padding(horizontal = 8.dp, vertical = 6.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = "OUT OF STOCK",
+                                color = Color.Gray,
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
                     } else {
                         Box(
                             modifier = Modifier

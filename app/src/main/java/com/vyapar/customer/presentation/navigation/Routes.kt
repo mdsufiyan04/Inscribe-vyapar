@@ -11,4 +11,5 @@ object Routes {
     const val ORDERS = "orders"
     const val SHOP_DETAIL = "shop_detail"
     const val ORDER_TRACKING = "order_tracking"
+    const val AUTH = "auth"
 }

@@ -30,10 +30,20 @@ fun VyaparNavGraph() {
         startDestination = Routes.SPLASH
     ) {
         composable(Routes.SPLASH) {
-            SplashScreen(
-                onSplashFinished = {
-                    navController.navigate(Routes.HOME) {
+            com.vyapar.customer.presentation.splash.SplashScreen(
+                onNavigateNext = { route ->
+                    navController.navigate(route) {
                         popUpTo(Routes.SPLASH) { inclusive = true }
+                    }
+                }
+            )
+        }
+
+        composable(Routes.AUTH) {
+            com.vyapar.customer.presentation.auth.AuthScreen(
+                onAuthSuccess = {
+                    navController.navigate(Routes.HOME) {
+                        popUpTo(Routes.AUTH) { inclusive = true }
                     }
                 }
             )

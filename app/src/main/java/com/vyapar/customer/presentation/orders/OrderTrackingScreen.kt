@@ -93,7 +93,10 @@ fun OrderTrackingScreen(
                 // Status Stepper
                 Text("Status", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 Spacer(modifier = Modifier.height(16.dp))
-                OrderStatusStepper(currentStatus = order!!.status)
+                OrderStatusStepper(
+                    currentStatus = order!!.status,
+                    cancellationReason = order!!.cancellationReason
+                )
                 
                 Spacer(modifier = Modifier.height(24.dp))
                 Divider()
@@ -122,8 +125,23 @@ fun OrderTrackingScreen(
 }
 
 @Composable
-fun OrderStatusStepper(currentStatus: OrderStatus) {
-    val statuses = OrderStatus.values()
+fun OrderStatusStepper(currentStatus: OrderStatus, cancellationReason: String? = null) {
+    if (currentStatus == OrderStatus.CANCELLED) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(Color(0xFFFFEBEE), RoundedCornerShape(8.dp))
+                .padding(16.dp)
+        ) {
+            Text("Order Cancelled", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.Bold)
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(cancellationReason ?: "This order has been cancelled.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
+        }
+        return
+    }
+
+    // Exclude CANCELLED from the normal flow
+    val statuses = OrderStatus.values().filter { it != OrderStatus.CANCELLED }
     val currentIndex = statuses.indexOf(currentStatus)
     
     Column {

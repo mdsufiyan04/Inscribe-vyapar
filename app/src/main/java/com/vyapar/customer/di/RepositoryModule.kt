@@ -1,9 +1,11 @@
 package com.vyapar.customer.di
 
 import com.vyapar.customer.data.repository.MockCartRepository
-import com.vyapar.customer.data.repository.MockProductRepository
-import com.vyapar.customer.data.repository.MockShopRepository
+import com.vyapar.customer.data.repository.OrderRepositoryImpl
+import com.vyapar.customer.data.repository.ProductRepositoryImpl
+import com.vyapar.customer.data.repository.ShopRepositoryImpl
 import com.vyapar.customer.domain.repository.CartRepository
+import com.vyapar.customer.domain.repository.OrderRepository
 import com.vyapar.customer.domain.repository.ProductRepository
 import com.vyapar.customer.domain.repository.ShopRepository
 import dagger.Binds
@@ -19,24 +21,24 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindProductRepository(
-        mockProductRepository: MockProductRepository
+        productRepositoryImpl: ProductRepositoryImpl
     ): ProductRepository
 
     @Binds
     @Singleton
     abstract fun bindCartRepository(
-        mockCartRepository: MockCartRepository
+        cartRepositoryImpl: MockCartRepository
     ): CartRepository
-
+    
     @Binds
     @Singleton
     abstract fun bindShopRepository(
-        mockShopRepository: MockShopRepository
+        shopRepositoryImpl: ShopRepositoryImpl
     ): ShopRepository
 
     @Binds
     @Singleton
     abstract fun bindOrderRepository(
-        mockOrderRepository: com.vyapar.customer.data.repository.MockOrderRepository
-    ): com.vyapar.customer.domain.repository.OrderRepository
+        orderRepositoryImpl: OrderRepositoryImpl
+    ): OrderRepository
 }
